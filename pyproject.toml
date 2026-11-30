@@ -1,0 +1,69 @@
+[project]
+name = "payoff"
+version = "0.1.0"
+description = "Decide whether an AI system is worth using, and how much of its output people should check."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Christopher Daigle" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["decision analysis", "expected value", "human in the loop", "model evaluation", "value of information"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/ChristopherDaigle/payoff"
+Source = "https://github.com/ChristopherDaigle/payoff"
+Issues = "https://github.com/ChristopherDaigle/payoff/issues"
+Changelog = "https://github.com/ChristopherDaigle/payoff/blob/main/CHANGELOG.md"
+Article = "https://quantchris.com/posts/2026-11-29-is-it-possible-and-is-it-worth-it.html"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "openpyxl>=3.1",
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 80
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["B", "D", "E", "F", "I", "N", "S", "SIM", "UP", "W"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "S101"]
+"examples/**" = ["D", "T201"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["openpyxl", "openpyxl.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

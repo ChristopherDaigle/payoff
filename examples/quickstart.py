@@ -23,12 +23,12 @@ params = payoff.Params(
     accuracy=0.80,
     separation=1.5,
     catch_rate=0.90,
-    overturn_rate=0.02,
-    capacity=0.40,
+    overturn_rate=0.05,
+    capacity=0.50,
     run_cost=0.50,
 )
 volume = 100_000  # requests per year
-build_cost, build_months = 200_000, 4
+build_cost, build_months = 250_000, 6
 
 best = payoff.best_within_capacity(params)
 print(f"Check {best.share_reviewed:.0%} of items.")
@@ -55,8 +55,8 @@ ranges = {
     "accuracy": payoff.Range(0.70, 0.80, 0.85),
     "separation": payoff.Range(1.0, 1.5, 2.0),
     "catch_rate": payoff.Range(0.75, 0.90, 0.95),
-    "overturn_rate": payoff.Range(0.0, 0.02, 0.05),
-    "capacity": payoff.Range(0.30, 0.40, 0.50),
+    "overturn_rate": payoff.Range(0.02, 0.05, 0.10),
+    "capacity": payoff.Range(0.40, 0.50, 0.60),
     "run_cost": payoff.Range(0.25, 0.50, 1.00),
 }
 _, rows = payoff.sensitivity(ranges)

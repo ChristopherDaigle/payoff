@@ -3,6 +3,12 @@
 All notable changes are listed here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## 0.1.1 - 2026-12-04
+
+- The example values in the README, the quickstart, the tests, and the
+  workbook now match the articles: review capacity 50%, overturn rate 5%,
+  and a build of $250,000 over six months. No change to the functions.
+
 ## 0.1.0 - 2026-11-30
 
 First release.

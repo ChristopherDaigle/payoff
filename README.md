@@ -55,15 +55,15 @@ params = payoff.Params(
     accuracy=0.80,
     separation=1.5,
     catch_rate=0.90,
-    overturn_rate=0.02,
-    capacity=0.40,
+    overturn_rate=0.05,
+    capacity=0.50,
     run_cost=0.50,
 )
 
 best = payoff.best_within_capacity(params)
-best.share_reviewed  # 0.40: check 40% of requests
-payoff.advantage(params)  # 4.81: dollars saved per request versus today
-payoff.payback_months(200_000, payoff.advantage(params) * 100_000)  # 5.0
+best.share_reviewed  # 0.50: check half of requests
+payoff.advantage(params)  # 4.54: dollars saved per request versus today
+payoff.payback_months(250_000, payoff.advantage(params) * 100_000)  # 6.6
 ```
 
 `examples/quickstart.py` adds sensitivity, simulation, and the value of
@@ -71,18 +71,18 @@ measuring each input:
 
 ```text
 $ uv run python examples/quickstart.py
-Check 40% of items.
-Advantage over doing it by hand: $4.81 per item,
-  $480,911 per year.
-Pays back the build 5.0 months after launch, 9.0 after funding.
-One more point of capacity is worth $4,375 per year.
+Check 50% of items.
+Advantage over doing it by hand: $4.54 per item,
+  $454,368 per year.
+Pays back the build 6.6 months after launch, 12.6 after funding.
+One more point of capacity is worth $170 per year.
 
 What to measure first (advantage per year, low to high):
-  error_cost       $646,782 to  -$348,443  <- can change the answer
-  hand_cost        $230,911 to   $730,911
+  error_cost       $625,719 to  -$371,590  <- can change the answer
+  hand_cost        $204,368 to   $704,368
   ...
-Beats the current process in 66% of 2,000 draws.
-  Knowing error_cost exactly is worth about $71,054 per year.
+Beats the current process in 63% of 2,000 draws.
+  Knowing error_cost exactly is worth about $77,642 per year.
 ```
 
 ## What it answers

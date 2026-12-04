@@ -18,8 +18,8 @@ PARAMS = payoff.Params(
     accuracy=0.80,
     separation=1.5,
     catch_rate=0.90,
-    overturn_rate=0.02,
-    capacity=0.40,
+    overturn_rate=0.05,
+    capacity=0.50,
     run_cost=0.50,
 )
 
@@ -28,16 +28,16 @@ def test_matches_the_articles() -> None:
     # The articles quote these figures for the refund team.
     best = payoff.best_within_capacity(PARAMS)
     yearly = payoff.advantage(PARAMS) * 100_000
-    assert best.share_reviewed == pytest.approx(0.40, abs=1e-9)
-    assert yearly == pytest.approx(480_911, abs=1)
-    assert best.error_rate == pytest.approx(0.0553, abs=1e-4)
+    assert best.share_reviewed == pytest.approx(0.50, abs=1e-9)
+    assert yearly == pytest.approx(454_368, abs=1)
+    assert best.error_rate == pytest.approx(0.0551, abs=1e-4)
     assert payoff.capacity_value(PARAMS) * 0.01 * 100_000 == pytest.approx(
-        4_375, abs=1
+        170, abs=1
     )
     assert payoff.break_even_accuracy_full_automation(PARAMS) == pytest.approx(
         0.842, abs=1e-3
     )
-    assert payoff.payback_months(200_000, yearly) == pytest.approx(5.0, abs=0.1)
+    assert payoff.payback_months(250_000, yearly) == pytest.approx(6.6, abs=0.1)
 
 
 def test_payback_and_net_value() -> None:

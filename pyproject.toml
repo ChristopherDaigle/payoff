@@ -1,6 +1,6 @@
 [project]
 name = "payoff"
-version = "0.1.0"
+version = "0.1.1"
 description = "Decide whether an AI system is worth using, and how much of its output people should check."
 readme = "README.md"
 license = "MIT"
